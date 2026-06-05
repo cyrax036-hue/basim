@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Book your luxury stay at Grand Horizon Resort. Contact us for reservations and special requests.">
+    <title>Book Your Stay | Grand Horizon Resort</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+    <style>
+        /* --- GLOBAL & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333;
+            background-color: #fcfcfc;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bc9853;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #bc9853;
+        }
+
+        .nav-links a.active {
+            color: #bc9853;
+            border-bottom: 2px solid #bc9853;
+        }
+
+        .btn-book {
+            background-color: #bc9853;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #9c7c40;
+        }
+
+        /* Subpage Header Banner */
+        .page-header {
+            height: 35vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e0d0b0;
+        }
+
+        /* Contact & Booking Section Split Layout */
+        .contact-container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 4%;
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 50px;
+        }
+
+        /* Left Column: Info Box */
+        .contact-info h2 {
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .contact-info h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #bc9853;
+        }
+
+        .contact-info p {
+            color: #666;
+            margin-bottom: 30px;
+            margin-top: 20px;
+        }
+
+        .info-details {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+        .info-icon {
+            font-size: 20px;
+            color: #bc9853;
+            background-color: #f7f3eb;
+            padding: 10px;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-text h3 {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 4px;
+        }
+
+        .info-text p {
+            font-size: 14px;
+            color: #555;
+            margin: 0;
+        }
+
+        /* Right Side: Booking Form Card */
+        .contact-card {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .contact-card h3 {
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #222;
+            border-bottom: 2px solid #f7f3eb;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #333;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            background-color: #fff;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #bc9853;
+            box-shadow: 0 0 0 3px rgba(188,152,83,0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            background-color: #bc9853;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #9c7c40;
+            transform: translateY(-2px);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Map Section */
+        .map-section {
+            width: 100%;
+            height: 400px;
+            background-color: #eee;
+            margin-top: 40px;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            color: #bc9853;
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .modal-content p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-close {
+            background: #bc9853;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #9c7c40;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #999;
+            padding: 60px 8% 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #bc9853;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .page-header h1 {
+                font-size: 32px;
+            }
+            .contact-card {
+                padding: 25px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Grand Horizon</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="book-now.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="book-now.html" class="btn-book">Book Now</a>
+    </header>
+
+    <section class="page-header">
+        <h1>Reservation & Contact</h1>
+        <p>Secure your luxury getaway or reach out to our team</p>
+    </section>
+
+    <!-- Unified Contact Container -->
+    <main class="contact-container booking-form">
+        
+        <section class="contact-info">
+            <h2>Plan Your Stay</h2>
+            <p>Ready to experience Grand Horizon? Fill out our reservation request form, and our booking team will contact you within 24 hours to confirm your dates and secure your room choice.</p>
+            
+            <div class="info-details">
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div class="info-text">
+                        <h3>Our Location</h3>
+                        <p>123 Luxury Paradise Lane, Coastline City</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div class="info-text">
+                        <h3>Reservations Desk</h3>
+                        <p>Phone: +1 (555) 019-2834</p>
+                        <p>Fax: +1 (555) 019-2835</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-text">
+                        <h3>Electronic Mail</h3>
+                        <p>General: stay@grandhorizon.com</p>
+                        <p>Events: concierge@grandhorizon.com</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-card">
+            <h3>Reservation Request</h3>
+            <form id="bookingForm" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" placeholder="name@email.com" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+1 (555) 000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="guests">Total Guests *</label>
+                        <select id="guests" class="form-control" required>
+                            <option value="">Select guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5">5+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="check-in">Check-In Date *</label>
+                        <input type="date" id="check-in" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-out">Check-Out Date *</label>
+                        <input type="date" id="check-out" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="room-type">Select Suite / Layout</label>
+                        <select id="room-type" class="form-control">
+                            <option value="Deluxe Ocean Suite ($250/night)">Deluxe Ocean Suite ($250/night)</option>
+                            <option value="Executive Suite ($350/night)">Executive Suite ($350/night)</option>
+                            <option value="Solo Cozy Studio ($110/night)">Solo Cozy Studio ($110/night)</option>
+                            <option value="Classic Twin Double ($165/night)">Classic Twin Double ($165/night)</option>
+                            <option value="Horizon Family Quad ($380/night)">Horizon Family Quad ($380/night)</option>
+                            <option value="Presidential Suite Penthouse ($890/night)">Presidential Suite Penthouse ($890/night)</option>
+                            <option value="Just a General Question">Just a General Question / Not Booking</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Special Requests / Notes</label>
+                    <textarea id="message" class="form-control" placeholder="Dietary restrictions, airport pickup requests, or general comments..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">Submit Reservation Request</button>
+            </form>
+        </section>
+
+    </main>
+
+    <section class="map-section">
+        <iframe 
+            class="map-container"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-122.4194%2C37.7749%2C-122.4194%2C37.7749&layer=mapnik&marker=37.7749%2C-122.4194"
+            allowfullscreen=""
+            loading="lazy">
+        </iframe>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Grand Horizon Resort</h3>
+                <p>123 Luxury Paradise Lane, Coastline City</p>
+                <p>Phone: +1 (555) 019-2834</p>
+                <p>Email: stay@grandhorizon.com</p>
+            </div>
+            <div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">📘 Facebook</a>
+                    <a href="#" aria-label="Instagram">📷 Instagram</a>
+                    <a href="#" aria-label="Twitter">🐦 Twitter</a>
+                </div>
+                <p>&copy; 2026 Grand Horizon Resort. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

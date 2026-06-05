@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover world-class amenities and services at Grand Horizon Resort - fine dining, spa, events, and more.">
+    <title>Services & Amenities | Grand Horizon Resort</title>
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+    <style>
+        /* --- GLOBAL & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333;
+            background-color: #fcfcfc;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bc9853;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #bc9853;
+        }
+
+        .nav-links a.active {
+            color: #bc9853;
+            border-bottom: 2px solid #bc9853;
+        }
+
+        .btn-book {
+            background-color: #bc9853;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #9c7c40;
+        }
+
+        /* Subpage Header Banner */
+        .page-header {
+            height: 35vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e0d0b0;
+        }
+
+        /* Introduction Section */
+        .intro-section {
+            text-align: center;
+            padding: 60px 8% 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .intro-section h2 {
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .intro-section h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 3px;
+            background: #bc9853;
+        }
+
+        .intro-section p {
+            color: #666;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        /* Alternating Feature Layout */
+        .services-showcase {
+            padding: 40px 8% 80px;
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .service-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 80px;
+            animation: fadeIn 0.8s ease both;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .service-row:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .service-img-side {
+            flex: 1;
+            height: 400px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .service-img-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .service-img-side:hover img {
+            transform: scale(1.05);
+        }
+
+        .service-text-side {
+            flex: 1;
+        }
+
+        .service-tag {
+            color: #bc9853;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .service-text-side h3 {
+            font-size: 28px;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .service-text-side p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        /* Perks / Short Grid List */
+        .perks-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 60px;
+            border-top: 1px solid #eee;
+            padding-top: 40px;
+        }
+
+        .perk-item {
+            text-align: center;
+            padding: 25px 20px;
+            background: #fff;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .perk-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .perk-item h4 {
+            color: #bc9853;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .perk-item p {
+            font-size: 13px;
+            color: #777;
+        }
+
+        /* CTA Section */
+        .service-cta {
+            text-align: center;
+            padding: 60px 8%;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            margin-top: 40px;
+        }
+
+        .service-cta h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        .service-cta .btn-cta {
+            background-color: #bc9853;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+
+        .service-cta .btn-cta:hover {
+            background-color: #9c7c40;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #999;
+            padding: 60px 8% 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #bc9853;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .service-row, .service-row:nth-child(even) {
+                flex-direction: column;
+                gap: 30px;
+                margin-bottom: 60px;
+            }
+            .service-img-side {
+                width: 100%;
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .page-header h1 {
+                font-size: 32px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Grand Horizon</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="book-now.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="book-now.html" class="btn-book">Book Now</a>
+    </header>
+
+    <section class="page-header">
+        <h1>Resort Services & Amenities</h1>
+        <p>Crafting flawless experiences throughout your stay</p>
+    </section>
+
+    <section class="intro-section">
+        <h2>Unrivaled Hospitality</h2>
+        <p>At Grand Horizon, your absolute luxury is our focus. From gourmet culinary arts to bespoke spa retreats, high-end professional business support, and seamless logistics, discover everything designed to elevate your stay.</p>
+    </section>
+
+    <main class="services-showcase">
+        
+        <!-- SERVICE 1: FINE DINING -->
+        <div class="service-row">
+            <div class="service-img-side">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Fine Dining Restaurant">
+            </div>
+            <div class="service-text-side">
+                <span class="service-tag">Gastronomy</span>
+                <h3>World-Class Fine Dining</h3>
+                <p>Indulge your palate with unique menus curated by international award-winning chefs. Our signature beachfront restaurant features fresh local seafood caught daily, an extensive private vintage wine cellar, and exceptional open-air ocean terrace views.</p>
+                <p><strong>Hours:</strong> 6:00 AM - 11:00 PM | Room Service Available 24/7</p>
+            </div>
+        </div>
+
+        <!-- SERVICE 2: SPA & WELLNESS -->
+        <div class="service-row">
+            <div class="service-img-side">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=700&q=80" alt="Luxury Spa">
+            </div>
+            <div class="service-text-side">
+                <span class="service-tag">Wellness</span>
+                <h3>The Aura Serenity Spa</h3>
+                <p>Escape into a peaceful sanctuary dedicated entirely to mind, body, and spiritual rejuvenation. Treat yourself to personalized full-body aromatherapy massages, volcanic stone therapy, custom holistic skin facials, and deep thermal steam rooms managed by certified practitioners.</p>
+                <p><strong>Offerings:</strong> Couple Treatment Suites, Hydrotherapy Pool, Zen Meditation Garden</p>
+            </div>
+        </div>
+
+        <!-- SERVICE 3: CORPORATE EVENTS -->
+        <div class="service-row">
+            <div class="service-img-side">
+                <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=700&q=80" alt="Event Venue">
+            </div>
+            <div class="service-text-side">
+                <span class="service-tag">Gatherings</span>
+                <h3>Corporate Retreats & Events</h3>
+                <p>Whether hosting a private executive business forum, a high-stakes board meeting, or arranging your dream destination wedding, our flexible high-capacity ballrooms and dedicated planning teams ensure flawless, professional execution.</p>
+                <p><strong>Capacity:</strong> High-speed audiovisual equipment, accommodating 15 to 450 guests.</p>
+            </div>
+        </div>
+
+        <!-- SERVICE 4: EXECUTIVE WORKSPACE -->
+        <div class="service-row">
+            <div class="service-img-side">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Business Lounge">
+            </div>
+            <div class="service-text-side">
+                <span class="service-tag">Business</span>
+                <h3>The Horizon Elite Lounge & Workspace</h3>
+                <p>For guests balancing leisure with executive responsibilities, our professional business lounge offers private soundproof workstations, fully equipped secure conference rooms, high-capacity printing infrastructure, and translation assistance upon request.</p>
+                <p><strong>Privileges:</strong> Complimentary refreshments, encrypted enterprise-grade Wi-Fi, and tech-support desks.</p>
+            </div>
+        </div>
+
+        <!-- SERVICE 5: VIP PRIVATE LOGISTICS -->
+        <div class="service-row">
+            <div class="service-img-side">
+                <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=700&q=80" alt="Chauffeur Service">
+            </div>
+            <div class="service-text-side">
+                <span class="service-tag">Logistics</span>
+                <h3>Professional Chauffeur & VIP Travel</h3>
+                <p>Navigate your destination with complete ease. Our fleet of high-end luxury vehicles and professionally trained drivers offer prompt, confidential airport transfers, private custom sightseeing excursions, and reliable on-demand transit around the city.</p>
+                <p><strong>Availability:</strong> 24 hours a day. Pre-booking through our concierge desk is recommended.</p>
+            </div>
+        </div>
+
+        <!-- Expanded Perks Grid -->
+        <div class="perks-list">
+            <div class="perk-item">
+                <h4>24/7 Elite Concierge</h4>
+                <p>Bespoke local tour planning, reservations, and private booking assistance.</p>
+            </div>
+            <div class="perk-item">
+                <h4>Infinity Pool & Cabanas</h4>
+                <p>Complimentary access to premium sunbeds, fresh towels, and poolside bars.</p>
+            </div>
+            <div class="perk-item">
+                <h4>Fitness & Training Center</h4>
+                <p>State-of-the-art weights, cardio tracking, and private yoga classes.</p>
+            </div>
+            <div class="perk-item">
+                <h4>Express Valet & Parking</h4>
+                <p>Secure underground monitored parking with immediate valet service at the gates.</p>
+            </div>
+            <div class="perk-item">
+                <h4>Bespoke Laundry & Dry Cleaning</h4>
+                <p>Professional clothing care, press styling, and same-day express return.</p>
+            </div>
+            <div class="perk-item">
+                <h4>Currency Exchange & Vaults</h4>
+                <p>Secure financial assistance, international banking support, and safety deposit boxes.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <section class="service-cta">
+        <h3>Ready to Experience Paradise?</h3>
+        <p>Book your stay now and enjoy our world-class amenities.</p>
+        <a href="book-now.html" class="btn-cta">Book Your Stay →</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Grand Horizon Resort</h3>
+                <p>123 Luxury Paradise Lane, Coastline City</p>
+                <p>Phone: +1 (555) 019-2834</p>
+                <p>Email: stay@grandhorizon.com</p>
+            </div>
+            <div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">📘 Facebook</a>
+                    <a href="#" aria-label="Instagram">📷 Instagram</a>
+                    <a href="#" aria-label="Twitter">🐦 Twitter</a>
+                </div>
+                <p>&copy; 2026 Grand Horizon Resort. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore our luxury rooms and suites at Grand Horizon Resort. Find the perfect accommodation for your stay.">
+    <title>All Rooms & Suites | Grand Horizon Resort</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏨</text></svg>">
+    <style>
+        /* --- GLOBAL & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: #333;
+            background-color: #f8f9fa;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bc9853;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: #bc9853;
+        }
+
+        .nav-links a.active {
+            color: #bc9853;
+            border-bottom: 2px solid #bc9853;
+        }
+
+        .btn-book {
+            background-color: #bc9853;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-book:hover {
+            background-color: #9c7c40;
+        }
+
+        /* Page Sub-Header Banner */
+        .page-header {
+            height: 30vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .page-header p {
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #e0d0b0;
+        }
+
+        /* Layout Structure Container */
+        .rooms-page-layout {
+            display: flex;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 50px 8%;
+            gap: 40px;
+        }
+
+        /* Sidebar Filters */
+        .sidebar {
+            width: 280px;
+            background: white;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .filter-group {
+            margin-bottom: 30px;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-group h3 {
+            font-size: 16px;
+            color: #222;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f4f4f4;
+            padding-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #555;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .filter-option:hover {
+            color: #bc9853;
+        }
+
+        .filter-option input {
+            margin-right: 12px;
+            accent-color: #bc9853;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .clear-filters {
+            background: none;
+            border: none;
+            color: #bc9853;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+
+        .clear-filters:hover {
+            color: #9c7c40;
+        }
+
+        /* Rooms Content Section */
+        .rooms-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+
+        /* Room Layout Card Row */
+        .room-row-card {
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .room-row-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+        }
+
+        .room-img-container {
+            width: 40%;
+            position: relative;
+            min-height: 280px;
+            overflow: hidden;
+        }
+
+        .room-img-bg {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+
+        .room-row-card:hover .room-img-bg {
+            transform: scale(1.05);
+        }
+
+        .room-tag {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        .room-details {
+            width: 60%;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .room-title {
+            font-size: 24px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .room-meta {
+            display: flex;
+            gap: 20px;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .room-meta span i {
+            color: #bc9853;
+            margin-right: 5px;
+        }
+
+        .room-desc {
+            color: #666;
+            font-size: 14.5px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f5f5f5;
+            padding-top: 20px;
+        }
+
+        .room-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: #bc9853;
+        }
+
+        .room-price span {
+            font-size: 13px;
+            color: #888;
+            font-weight: normal;
+        }
+
+        .btn-view-details {
+            display: inline-block;
+            border: 1px solid #bc9853;
+            color: #bc9853;
+            padding: 10px 24px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .btn-view-details:hover {
+            background-color: #bc9853;
+            color: white;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #999;
+            padding: 60px 8% 30px;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        footer h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin-bottom: 8px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .footer-social a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-social a:hover {
+            color: #bc9853;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .rooms-page-layout {
+                flex-direction: column;
+                padding: 40px 5%;
+            }
+            .sidebar {
+                width: 100%;
+                position: static;
+            }
+            .room-row-card {
+                flex-direction: column;
+            }
+            .room-img-container {
+                width: 100%;
+                height: 240px;
+            }
+            .room-details {
+                width: 100%;
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                gap: 15px;
+            }
+            .page-header h1 {
+                font-size: 30px;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="logo">Grand Horizon</a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="rooms.html">Rooms</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="book-now.html">Contact</a></li>
+            </ul>
+        </nav>
+        <a href="book-now.html" class="btn-book">Book Now</a>
+    </header>
+
+    <section class="page-header">
+        <h1>Rooms & Luxury Suites</h1>
+        <p>Discover your personal paradise curated for elite comfort</p>
+    </section>
+
+    <main class="rooms-page-layout">
+        
+        <aside class="sidebar">
+            <div class="filter-group">
+                <h3>Bed Layout</h3>
+                <label class="filter-option"><input type="checkbox" name="beds" value="1king"> <span>1 King Bed</span></label>
+                <label class="filter-option"><input type="checkbox" name="beds" value="2queen"> <span>2 Queen Beds</span></label>
+                <label class="filter-option"><input type="checkbox" name="beds" value="2king"> <span>2 King Beds Layout</span></label>
+            </div>
+            
+            <div class="filter-group">
+                <h3>View Scenery</h3>
+                <label class="filter-option"><input type="checkbox" name="view" value="ocean"> <span>Pristine Ocean View</span></label>
+                <label class="filter-option"><input type="checkbox" name="view" value="city"> <span>Coastal City Skyline</span></label>
+            </div>
+
+            <div class="filter-group">
+                <h3>Tier Class</h3>
+                <label class="filter-option"><input type="checkbox" name="type" value="deluxe"> <span>Deluxe Premium</span></label>
+                <label class="filter-option"><input type="checkbox" name="type" value="executive"> <span>Executive Master</span></label>
+                <label class="filter-option"><input type="checkbox" name="type" value="penthouse"> <span>Elite Penthouse</span></label>
+            </div>
+
+            <button class="clear-filters" id="clearFilters">Clear All Filters</button>
+        </aside>
+
+        <section class="rooms-list" id="roomsList">
+
+            <article class="room-row-card" data-beds="1king" data-view="ocean" data-type="deluxe">
+                <div class="room-img-container">
+                    <div class="room-img-bg" style="background-image: url('https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=700&q=80');"></div>
+                    <span class="room-tag" style="background-color: #bc9853;">Deluxe Collection</span>
+                </div>
+                <div class="room-details">
+                    <h2 class="room-title">Deluxe Ocean Suite</h2>
+                    <div class="room-meta">
+                        <span><i class="fa-solid fa-bed"></i> 1 King Bed</span>
+                        <span><i class="fa-solid fa-users"></i> 2 Guests</span>
+                        <span><i class="fa-solid fa-maximize"></i> 55 m²</span>
+                    </div>
+                    <p class="room-desc">Soak in refreshing panoramic views of the sea directly from your private outdoor lounge balcony. Furnished with top-tier luxury linens, premium marble espresso arrays, and custom rainforest spa options.</p>
+                    <div class="room-footer">
+                        <div class="room-price">$250 <span>/ night</span></div>
+                        <a href="book-now.html" class="btn-view-details">Select Stay</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="room-row-card" data-beds="2queen" data-view="city" data-type="executive">
+                <div class="room-img-container">
+                    <div class="room-img-bg" style="background-image: url('https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=700&q=80');"></div>
+                    <span class="room-tag" style="background-color: #2c3e50;">Executive Class</span>
+                </div>
+                <div class="room-details">
+                    <h2 class="room-title">Executive Horizon Suite</h2>
+                    <div class="room-meta">
+                        <span><i class="fa-solid fa-bed"></i> 2 Queen Beds</span>
+                        <span><i class="fa-solid fa-users"></i> 4 Guests</span>
+                        <span><i class="fa-solid fa-maximize"></i> 80 m²</span>
+                    </div>
+                    <p class="room-desc">Engineered for corporate leadership and extended family getaways. Features distinct spacious integrated lounge areas, high-speed corporate workspaces, and sweeping downtown skyline configurations.</p>
+                    <div class="room-footer">
+                        <div class="room-price">$350 <span>/ night</span></div>
+                        <a href="book-now.html" class="btn-view-details">Select Stay</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="room-row-card" data-beds="2king" data-view="ocean" data-type="penthouse">
+                <div class="room-img-container">
+                    <div class="room-img-bg" style="background-image: url('https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=700&q=80');"></div>
+                    <span class="room-tag" style="background-color: #bc9853;">Luxury Elite</span>
+                </div>
+                <div class="room-details">
+                    <h2 class="room-title">Presidential Suite Penthouse</h2>
+                    <div class="room-meta">
+                        <span><i class="fa-solid fa-bed"></i> 2 King Beds</span>
+                        <span><i class="fa-solid fa-users"></i> 5 Guests</span>
+                        <span><i class="fa-solid fa-maximize"></i> 140 m²</span>
+                    </div>
+                    <p class="room-desc">Our master layout option. Includes rooftop overlook lounge access, continuous premium butler care, master walk-in bars, and a standalone infinity pool panel.</p>
+                    <div class="room-footer">
+                        <div class="room-price">$890 <span>/ night</span></div>
+                        <a href="book-now.html" class="btn-view-details">Select Stay</a>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <h3>Grand Horizon Resort</h3>
+                <p>123 Luxury Paradise Lane, Coastline City</p>
+                <p>Phone: +1 (555) 019-2834</p>
+                <p>Email: stay@grandhorizon.com</p>
+            </div>
+            <div>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook">📘 Facebook</a>
+                    <a href="#" aria-label="Instagram">📷 Instagram</a>
+                    <a href="#" aria-label="Twitter">🐦 Twitter</a>
+                </div>
+                <p>&copy; 2026 Grand Horizon Resort. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
